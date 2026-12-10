@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 Game</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="title">
+                <h1>2048</h1>
+            </div>
+            <div class="boards">
+                <div class="score-board">
+                    <p>SCORE</p>
+                    <div class="score">0</div>
+                </div>
+                <div class="best-score-board">
+                    <p>BEST</p>
+                    <div class="best-score">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info">
+            <div class="sub-title">
+                <p>Join the tiles, to get the title <strong>2048!</strong></p>
+            </div>
+            <button class="new-game-btn">New Game</button>
+        </div>
+
+        <div class="game-board">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+
+            <div class="game-over-overlay">
+                <div class="game-over-msg">
+                    Game Over!😒
+                    <p class="game-over-score"></p>
+                </div>
+                <button class="try-again-btn">Try Again <i class="fa-solid fa-rotate"></i></button>
+            </div>
+
+            <div class="game-win-overlay">
+                <div class="game-win-msg">
+                    You Won😁 The 2048 Title!
+                    <p class="game-win-score"></p>
+                </div>
+                <button class="play-again-btn">Play Again <i class="fa-solid fa-rotate"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

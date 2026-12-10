@@ -1,0 +1,483 @@
+/* Global reset for all elements */
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+/* global variable */
+:root {
+    --cell-size: 96px;
+    --cell-gap: 12px;
+}
+
+/* Styling for the entire body */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(250, 250, 240);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Styling for header and info sections */
+.header,
+.info {
+    line-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header {
+    margin-top: 10px
+}
+
+.info {
+    margin-top: 15px;
+}
+
+.title h1 {
+    color: #776e65;
+    font-size: 60px;
+    font-weight: bold;
+}
+
+.sub-title p {
+    font-size: 18px;
+    font-weight: normal;
+    color: #776e65;
+}
+
+.boards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Styling for score boards */
+.score-board,
+.best-score-board {
+    height: 60px;
+    line-height: 20px;
+    padding: 0px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    background-color: #bbada0;
+    border-radius: 4px;
+    position: relative;
+}
+
+.score-board p,
+.best-score-board p {
+    width: 50px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #eee4da;
+}
+
+.score,
+.best-score {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Styling for score increment animation */
+.score-add {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(119, 110, 101, 0.9);
+    font-size: 25px;
+    font-weight: bold;
+    transition: all 500ms ease-out;
+    z-index: 100;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Styling for buttons: new game, try again, play again */
+.new-game-btn,
+.try-again-btn,
+.play-again-btn {
+    padding: 10px 20px;
+    background: #8f7a66;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+    transition: all 100ms ease;
+}
+
+.new-game-btn:hover,
+.try-again-btn:hover,
+.play-again-btn:hover {
+    background: #715841;
+    scale: 1.08;
+    cursor: pointer;
+}
+
+.new-game-btn:active,
+.try-again-btn:active,
+.play-again-btn:active {
+    scale: 0.8;
+}
+
+/* Styling for game board */
+.game-board {
+    width: calc(4 * var(--cell-size) + 5 * var(--cell-gap));
+    height: calc(4 * var(--cell-size) + 5 * var(--cell-gap));
+    margin-top: 15px;
+    padding: var(--cell-gap);
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--cell-gap);
+    background-color: #bbada0;
+    border-radius: 6px;
+    position: relative;
+}
+
+/* Styling for individual cells within the game board */
+.cell {
+    background-color: #cdc1b4;
+    border-radius: 4px;
+}
+
+/* Styling for tiles within the game board */
+.tile {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    position: absolute;
+    top: calc(var(--r) * (var(--cell-size) + var(--cell-gap)) + var(--cell-gap));
+    left: calc(var(--c) * (var(--cell-size) + var(--cell-gap)) + var(--cell-gap));
+}
+
+/* New tile animation */
+.tile-new {
+    animation: tileAppear 300ms ease;
+}
+
+@keyframes tileAppear {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Merged tile animation */
+.tile-merged {
+    animation: tileMerge 100ms ease;
+}
+
+@keyframes tileMerge {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Styles for different tile values */
+.tile-2 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #776e65;
+    background-color: #eee4da;
+}
+
+.tile-4 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #776e65;
+    background-color: #ede0c8;
+}
+
+.tile-8 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #f2b179;
+}
+
+.tile-16 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #f59663;
+}
+
+.tile-32 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #f67c5f;
+}
+
+.tile-64 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #f65e3b;
+}
+
+.tile-128 {
+    font-size: 40px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #edcf72;
+}
+
+.tile-256 {
+    font-size: 40px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #edcc61;
+}
+
+.tile-512 {
+    font-size: 40px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #edc850;
+}
+
+.tile-1024 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #edc53f;
+}
+
+.tile-2048 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #f9f6f2;
+    background-color: #edc22e;
+}
+
+/* Styling for game over overlay */
+.game-over-overlay {
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(238, 228, 218, 0.9);
+    border-radius: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 50;
+}
+
+/* Styling for game over message */
+.game-over-msg {
+    width: 100%;
+    margin-top: -40px;
+    padding: 0px 40px 24px;
+    font-size: 50px;
+    font-weight: bold;
+    color: hsl(0, 70%, 50%);
+    text-shadow: 2px 2px 2px black;
+    text-align: center;
+    z-index: 100;
+}
+
+/* Styling for game win overlay */
+.game-win-overlay {
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(238, 228, 218, 0.9);
+    border-radius: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 50;
+}
+
+/* Styling for game win message */
+.game-win-msg {
+    width: 100%;
+    margin-top: -40px;
+    padding: 0px 40px 24px;
+    font-size: 50px;
+    font-weight: bold;
+    color: hsl(130, 70%, 50%);
+    text-shadow: 2px 2px 2px black;
+    text-align: center;
+    z-index: 100;
+}
+
+.game-over-score,
+.game-win-score {
+    margin: 12px -40px 0px;
+    font-size: 35px;
+    color: #776e65;
+    text-shadow: 2px 1px 1px black;
+}
+
+/* Fade-in animation for overlays */
+.fadeIn {
+    animation: fadeInAnimation 0.5s;
+}
+
+@keyframes fadeInAnimation {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Media query for mobile devices */
+@media only screen and (max-width: 768px) {
+    .game-container {
+        margin: 150px;
+    }
+
+    .game-board {
+        margin-top: 25px;
+    }
+
+    .info {
+        margin-top: 25px;
+    }
+
+    .sub-title p {
+        font-size: 18px;
+        max-width: 250px;
+        line-height: 24px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .game-container {
+        margin: 100px;
+    }
+
+    .game-board {
+        --cell-size: 78px;
+        --cell-gap: 12px;
+        margin-top: 25px;
+        width: calc(4 * var(--cell-size) + 5 * var(--cell-gap));
+        height: calc(4 * var(--cell-size) + 5 * var(--cell-gap));
+        padding: var(--cell-gap);
+        grid-template-rows: repeat(4, var(--cell-size));
+        grid-template-columns: repeat(4, var(--cell-size));
+    }
+
+    .info {
+        line-height: 30px;
+        margin-top: 25px;
+    }
+
+    .sub-title p {
+        font-size: 18px;
+        max-width: 200px;
+        line-height: 24px;
+    }
+
+    .new-game-btn,
+    .try-again-btn,
+    .play-again-btn {
+        padding: 8px 14px;
+        font-size: 16px;
+    }
+
+    .tile {
+        width: var(--cell-size);
+        height: var(--cell-size);
+    }
+
+    .tile-2 {
+        font-size: 40px;
+    }
+
+    .tile-4 {
+        font-size: 40px;
+    }
+
+    .tile-8 {
+        font-size: 40px;
+    }
+
+    .tile-16 {
+        font-size: 40px;
+    }
+
+    .tile-32 {
+        font-size: 40px;
+    }
+
+    .tile-64 {
+        font-size: 40px;
+    }
+
+    .tile-128 {
+        font-size: 34px;
+    }
+
+    .tile-256 {
+        font-size: 34px;
+    }
+
+    .tile-512 {
+        font-size: 34px;
+    }
+
+    .tile-1024 {
+        font-size: 28px;
+    }
+
+    .tile-2048 {
+        font-size: 28px;
+    }
+
+    .game-over-msg,
+    .game-win-msg {
+        font-size: 38px;
+        letter-spacing: 1px;
+        padding: 0px 25px 24px;
+    }
+
+    .game-over-score,
+    .game-win-score {
+        font-size: 30px;
+    }
+}
